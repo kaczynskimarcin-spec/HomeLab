@@ -22,3 +22,7 @@ Thumbs.db
 **/target/
 **/build/
 *.log
+
+# Machine-specific inventory is generated locally; keep it out of Git
+/inventory/system.txt
+/inventory/*.local.txt
