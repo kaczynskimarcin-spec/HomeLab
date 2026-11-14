@@ -43,7 +43,7 @@ compose/           Docker Compose service definitions
 nginx/             Reverse proxy configuration
 scripts/           Backup and inventory utilities
 systemd/           Linux service and timer files
-inventory/         Example environment inventory
+inventory/         Synthetic inventory example (no real system data)
 web/               Static web files
 ```
 
@@ -88,6 +88,9 @@ web/               Static web files
 | `/api/search?q=...` | Query the local search service |
 
 ## Security
+
+The real machine inventory is **not tracked in Git**. Run `bash scripts/inventory.sh` to generate a local report at `~/.local/state/homelab/inventory/system.txt` (override with `HOMELAB_INVENTORY_OUTPUT` if needed). The report includes host identifiers and network details, so do not publish it. [`inventory/system.example.txt`](inventory/system.example.txt) contains synthetic sample data instead.
+
 
 Keep passwords, tokens and other credentials in local environment configuration and out of Git. Do not expose the dashboard or API to an untrusted network without appropriate authentication and hardening.
 
