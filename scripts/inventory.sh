@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
+set -Eeuo pipefail
+umask 077
 
-OUTPUT="$HOME/homelab/inventory/system.txt"
+# Store real system inventory outside the Git working tree by default.
+# Override with HOMELAB_INVENTORY_OUTPUT if needed.
+OUTPUT="${HOMELAB_INVENTORY_OUTPUT:-$HOME/.local/state/homelab/inventory/system.txt}"
 
 mkdir -p "$(dirname "$OUTPUT")"
 
@@ -37,5 +41,5 @@ mkdir -p "$(dirname "$OUTPUT")"
     ip route
 } > "$OUTPUT"
 
-echo "Inventory saved to: $OUTPUT"
-
+chmod 600 "$OUTPUT"
+echo "Inventory saved locally to: $OUTPUT"
