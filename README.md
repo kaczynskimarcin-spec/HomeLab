@@ -1,55 +1,51 @@
 # HomeLab
 
-**Self-hosted dashboard, backend services and local AI experimentation.**
+I built HomeLab to bring my task list, notes and local AI into one place. It runs on my own hardware, and I can still manage tasks when the language model is offline.
 
-A personal homelab project combining Spring Boot, PostgreSQL, Ollama, SearXNG and Docker on Linux. Built to explore backend development, API design, local AI and infrastructure automation.
+![HomeLab dashboard with today's tasks, saved context and service cards](docs/screenshots/home.jpg)
 
-## Features
+## From a message to a task
 
-- Task management with deadlines, priorities and completion state
-- Local AI chat through Ollama with conversation history
-- Long-term memory stored in PostgreSQL
-- Search integration through a self-hosted SearXNG instance
-- Web dashboard and system monitoring components
-- Docker Compose, Nginx and automated PostgreSQL backup scripts
+I shoot film, so here's a reminder I might actually use.
 
-## Stack
+> Dodaj zadanie na jutro Wywołać film, wysoki priorytet
 
-| Area | Technologies |
+That's Polish for “Add a high-priority task for tomorrow to get the film developed.”
+
+| Chat | Tasks after a refresh |
 | --- | --- |
-| Backend | Java 21, Spring Boot 4, REST, Spring Data JPA |
-| Storage | PostgreSQL, H2 local profile |
-| AI | Ollama |
-| Web search | SearXNG |
-| Infrastructure | Ubuntu Server, Docker, Docker Compose, Nginx, systemd |
-| Frontend | HTML, CSS, JavaScript |
+| [![HomeLab confirms the title, date and priority](docs/screenshots/chat.jpg)](docs/screenshots/chat.jpg) | [![Wywołać film appears under Upcoming with high priority](docs/screenshots/tasks.jpg)](docs/screenshots/tasks.jpg) |
 
-## Architecture
+Spring Boot recognizes a small set of Polish task commands and saves them through the same service as the task editor. It resolves *tomorrow* in the Warsaw time zone. Other chat messages can go to Ollama with up to 20 previous messages from the conversation.
 
-```mermaid
-flowchart LR
-    Browser["Web dashboard"] --> API["Spring Boot API"]
-    Nginx["Nginx"] --> API
-    API --> Postgres[("PostgreSQL")]
-    API --> Ollama["Local Ollama model"]
-    API --> Search["SearXNG"]
+The screenshots use sample data and the local H2 database. The service cards include preset labels, so they don't confirm that PostgreSQL or Ollama is running.
+
+## Run locally
+
+With JDK 21 installed, run these commands from the repository root.
+
+```sh
+cd homelab-api
+sh ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
 ```
 
-## Repository structure
+On Windows, use `mvnw.cmd` in place of `sh ./mvnw`. Open [localhost:8080](http://127.0.0.1:8080). Tasks and saved memories persist in `homelab-api/data/`.
 
-```text
-homelab-api/       Spring Boot backend and dashboard
-compose/           Docker Compose service definitions
-nginx/             Reverse proxy configuration
-scripts/           Backup and inventory utilities
-systemd/           Linux service and timer files
-inventory/         Synthetic inventory example (no real system data)
-web/               Static web files
-```
+For model replies, set `OLLAMA_BASE_URL` and `OLLAMA_MODEL` to match your installation. For web search, point `SEARXNG_BASE_URL` at a SearXNG instance with JSON search enabled.
 
-## Local setup
+<details>
+<summary>API and self-hosted setup</summary>
 
-**Requirements:** Docker + Compose, a Java 21 environment for local backend development, and an accessible Ollama instance for AI features.
+The dashboard uses plain HTML, CSS and JavaScript. The Java backend uses Spring Boot 4 and Spring Data JPA.
+
+| Endpoint | Function |
+| --- | --- |
+| `/api/tasks` | Create, read, update and delete tasks |
+| `/api/ai/chat` | Chat with a local AI model |
+| `/api/memory` | Store and retrieve memory |
+| `/api/search?q=...` | Query the local search service |
+
+### Docker and PostgreSQL
 
 1. Create `compose/postgres/.env` locally (never commit it):
 
@@ -78,15 +74,6 @@ web/               Static web files
 
 **Note:** This is an environment-specific homelab, not a plug-and-play production deployment. It expects the PostgreSQL schema to exist, uses a configured Docker network and contains local network addresses for services such as Ollama. Adjust these for your own environment.
 
-## Selected API endpoints
-
-| Endpoint | Function |
-| --- | --- |
-| `/api/tasks` | Create, read, update and delete tasks |
-| `/api/ai/chat` | Chat with a local AI model |
-| `/api/memory` | Store and retrieve memory |
-| `/api/search?q=...` | Query the local search service |
-
 ## Security
 
 The real machine inventory is **not tracked in Git**. Run `bash scripts/inventory.sh` to generate a local report at `~/.local/state/homelab/inventory/system.txt` (override with `HOMELAB_INVENTORY_OUTPUT` if needed). The report includes host identifiers and network details, so do not publish it. [`inventory/system.example.txt`](inventory/system.example.txt) contains synthetic sample data instead.
@@ -94,6 +81,4 @@ The real machine inventory is **not tracked in Git**. Run `bash scripts/inventor
 
 Keep passwords, tokens and other credentials in local environment configuration and out of Git. Do not expose the dashboard or API to an untrusted network without appropriate authentication and hardening.
 
----
-
-Built by [Marcin Kaczyński](https://github.com/kaczynskimarcin-spec).
+</details>
