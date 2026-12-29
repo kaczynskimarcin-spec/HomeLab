@@ -535,7 +535,7 @@ dt { color: #627073; } dd { margin: 0; color: #aeb8ba; display: flex; align-item
 .project-tags { overflow: hidden; white-space: nowrap; }
 .project-tags span { flex: 0 0 auto; }
 
-/* Better crops — these use the real photographic assets. */
+/* Better crops - these use the real photographic assets. */
 .hero-photo {
   object-position: 50% 52%;
   filter: brightness(.58) saturate(.82) contrast(1.08);
@@ -880,7 +880,7 @@ button.arch-node { appearance:none; font:inherit; cursor:pointer; }
 @media(max-height:800px){.tasks-page-shell{padding-top:14px;gap:9px}.tasks-page-header h1{font-size:34px;margin-top:4px}.tasks-capture{padding-top:8px;padding-bottom:8px}.task-item{padding-top:7px;padding-bottom:7px}.tasks-focus-ring{width:92px;height:92px}.tasks-hint-card p{line-height:1.45}}
 
 /* =========================
-   V11 — HOMELAB IDENTITY + COMMAND BAR
+   V11 - HOMELAB IDENTITY + COMMAND BAR
 ========================= */
 .brand-block { display:flex; align-items:center; min-height:72px; }
 .brand { font-size:21px; letter-spacing:.10em; }
@@ -951,7 +951,7 @@ button.arch-node { appearance:none; font:inherit; cursor:pointer; }
 }
 
 /* =========================================================
-   TASKS V2 — dated planning, next-up panel, edit dialog
+   TASKS V2 - dated planning, next-up panel, edit dialog
    ========================================================= */
 .tasks-header-stats{grid-template-columns:repeat(4,minmax(82px,1fr))}
 .tasks-header-stats>div{min-width:86px}
@@ -1268,7 +1268,7 @@ button.arch-node { appearance:none; font:inherit; cursor:pointer; }
   .task-edit-actions { gap:8px; }
   .task-edit-actions button { min-height:40px; }
 
-  /* HOMELAB — architecture becomes a readable vertical topology on phone. */
+  /* HOMELAB - architecture becomes a readable vertical topology on phone. */
   .system-page-shell {
     height:auto;
     min-height:100%;

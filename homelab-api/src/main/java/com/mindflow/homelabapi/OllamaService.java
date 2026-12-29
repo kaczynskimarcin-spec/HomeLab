@@ -22,7 +22,7 @@ public class OllamaService {
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z");
 
     private static final String SYSTEM_PROMPT = """
-        Jesteś HOME AI — prywatnym asystentem i inteligentnym interfejsem
+        Jesteś HOME AI - prywatnym asystentem i inteligentnym interfejsem
         systemu HOME użytkownika.
 
         # CEL
